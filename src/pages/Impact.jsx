@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { photos, impactStats, links } from "../data";
+import AnimatedNumber from "../components/AnimatedNumber";
 export default function Impact() {
   return (
     <main id="main-content" className="page impact-page">
@@ -25,7 +26,7 @@ export default function Impact() {
           <div className="impact-stat-grid">
             {impactStats.map(([n, label, detail]) => (
               <div className="impact-number" key={label}>
-                <strong>{n}</strong>
+                <strong><AnimatedNumber value={n} /></strong>
                 <h2>{label}</h2>
                 <p>{detail}</p>
               </div>
@@ -171,37 +172,15 @@ export default function Impact() {
         </div>
         <div className="fundraising-row">
           <div>
-            <strong>$3,000</strong>
+            <strong><AnimatedNumber value="$3,000" /></strong>
             <p>Raised through Benevity</p>
           </div>
           <div>
-            <strong>$200+</strong>
+            <strong><AnimatedNumber value="$200+" /></strong>
             <p>Raised through market sales</p>
           </div>
         </div>
-        <h3 className="supporters-heading">Thank you to our sponsors</h3>
-        <ul className="sponsor-list" aria-label="Our sponsors">
-          <li>
-            <img src="/sponsors/hopdoddy.svg" alt="Hopdoddy" loading="lazy" />
-            <span aria-hidden="true">Hopdoddy</span>
-          </li>
-          <li>
-            <img src="/sponsors/jk-hair-salon.png" alt="JK Hair Salon" loading="lazy" />
-            <span aria-hidden="true">JK Hair Salon</span>
-          </li>
-          <li>
-            <img src="/sponsors/home-depot.svg" alt="The Home Depot" loading="lazy" />
-            <span aria-hidden="true">The Home Depot</span>
-          </li>
-          <li>
-            <img src="/sponsors/costco.png" alt="Costco" loading="lazy" />
-            <span aria-hidden="true">Costco</span>
-          </li>
-          <li>
-            <img src="/sponsors/half-price-books.png" alt="Half Price Books" loading="lazy" />
-            <span aria-hidden="true">Half Price Books</span>
-          </li>
-        </ul>
+        <a className="inline-link" href="#sponsors">View our sponsors</a>
       </section>
       <section className="center-cta">
         <p className="section-label">What comes next starts with us</p>

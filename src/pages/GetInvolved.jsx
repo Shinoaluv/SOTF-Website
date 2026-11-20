@@ -3,7 +3,7 @@ import { links, photos } from "../data";
 
 function GetInvolved() {
   return (
-    <main id="main-content" className="page">
+    <main id="main-content" className="page involved-page">
       <section className="page-hero">
         <p className="section-label">GET INVOLVED</p>
 

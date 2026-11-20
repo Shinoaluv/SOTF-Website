@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import SponsorMarquee from "./components/SponsorMarquee";
+import PartnerMarquee from "./components/PartnerMarquee";
 import Chatbot from "./components/Chatbot";
 import RouteEffects from "./components/RouteEffects";
 
@@ -45,6 +47,8 @@ function App() {
         />
       </Routes>
 
+      <SponsorMarquee />
+      <PartnerMarquee />
       <Footer />
       <Chatbot />
     </BrowserRouter>

@@ -1,214 +1,281 @@
-/* THESIS: Introduce the people doing the work, then show what they have done.
-OWN-WORLD: Preserve the blue/navy identity; documentary photos, clear type, flat surfaces.
-STORY: Meet us, understand our mission, explore our work, find a way to connect.
-FIRST VIEWPORT: A concise introduction beside a large team photograph, with story and impact links.
-FORM: Extension of the existing nonprofit website with a photo-led opening and event stories. */
 import { Link } from "react-router-dom";
-import { links, photos, impactStats } from "../data";
+import { useEffect, useRef, useState } from "react";
+import { impactStats, links, photos } from "../data";
+import AnimatedNumber from "../components/AnimatedNumber";
+import "./Home.css";
+
+const newPhotos = {
+  workshop: "/photos/volunteer-workshop.jpg",
+  cards: "/photos/handwritten-cards.jpg",
+  resources: "/photos/hearing-health-resources.jpg",
+  display: "/photos/community-display.jpg",
+  team: "/photos/outreach-team.jpg",
+};
+
+const stories = [
+  {
+    category: "Youth-led action",
+    title: "Volunteers in action",
+    image: newPhotos.workshop,
+    width: 1600,
+    height: 1200,
+    alt: "Young volunteers working together around tables at a community workshop",
+    text: "Our volunteers come together to create resources, connect with one another, and make hearing-health advocacy more accessible.",
+    to: "/get-involved",
+    action: "Join our volunteers",
+  },
+  {
+    category: "Community outreach",
+    title: "Hearing-health education",
+    image: photos.outreach,
+    width: 1600,
+    height: 1200,
+    alt: "Visitors at the Sound of the Future booth at Shell Energy Stadium",
+    text: "At STEM GO PRO FEST in Houston, we brought hands-on hearing-health education to more than 625 students and adults.",
+    to: "/impact#community",
+    action: "Read about our outreach",
+  },
+  {
+    category: "In the media",
+    title: "Hearing health in the news",
+    image: photos.interview,
+    width: 900,
+    height: 876,
+    alt: "Sound of the Future co-founders speaking with a KPRC 2 interviewer",
+    text: "Our co-founders joined KPRC 2 to share how Sound of the Future started and why it matters to talk about hearing loss.",
+    to: "/impact#media",
+    action: "Explore our media coverage",
+  },
+];
+
+function Arrow() {
+  return <span aria-hidden="true">→</span>;
+}
+
+const impactTicker = [
+  "Hearing protection", "Care package distributions", "Community education",
+  "Deaf & hard-of-hearing inclusion", ...impactStats.map(([value, label]) => `${value} ${label}`),
+];
+
+function RollingHeadline() {
+  const headline = useRef(null);
+  const [rolling, setRolling] = useState(false);
+
+  useEffect(() => {
+    const element = headline.current;
+    if (!window.IntersectionObserver) {
+      setRolling(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= 0.2) setRolling(true);
+      else if (!entry.isIntersecting) setRolling(false);
+    }, { threshold: [0, 0.2] });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <h1 ref={headline} className={`sotf-rolling-headline${rolling ? " is-rolling" : ""}`} aria-label="Hear today. Protect tomorrow.">
+      <span className="sotf-headline-line" aria-hidden="true">
+        <span className="sotf-word"><span>Hear</span></span>{" "}
+        <span className="sotf-word"><span>today.</span></span>
+      </span>
+      <span className="sotf-headline-line sotf-headline-accent" aria-hidden="true">
+        <span className="sotf-word"><span>Protect</span></span>{" "}
+        <span className="sotf-word"><span>tomorrow.</span></span>
+      </span>
+    </h1>
+  );
+}
+
 export default function Home() {
+  const heroVideo = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [tickerPaused, setTickerPaused] = useState(false);
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const video = heroVideo.current;
+    const syncMotion = () => {
+      if (motion.matches) video.pause();
+      else video.play().catch(() => {});
+    };
+    syncMotion();
+    motion.addEventListener("change", syncMotion);
+    return () => motion.removeEventListener("change", syncMotion);
+  }, []);
+
+  const toggleVideo = () => {
+    const video = heroVideo.current;
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
+  };
   return (
     <main id="main-content" className="home-page">
-      <section className="home-opening wrap">
-        <div className="opening-copy">
-          <p className="eyebrow">Youth-led. Community-driven.</p>
-          <h1>
-            Hear today.
-            <br />
-            <span>Protect tomorrow.</span>
-          </h1>
-          <p className="opening-description">
-            We’re Sound of the Future—a youth-led international 501(c)(3) status 
-            nonprofit making hearing health part of everyday conversation and 
-            amplifying Deaf and hard-of-hearing voices.
-          </p>
-          <div className="actions">
-            <Link className="primary-button" to="/about">
-              Get to know us <span aria-hidden="true">↗</span>
-            </Link>
-            <Link className="inline-link" to="/impact">
-              See our impact <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-          <p className="opening-note">
-            Education. Advocacy. A community that listens.
-          </p>
-        </div>
-        <figure className="opening-photo">
-          <img
-            src={photos.team}
-            alt="Three Sound of the Future team members at their hearing-health outreach booth"
-            fetchPriority="high"
-            width="1200"
-            height="1600"
+      <section className="sotf-hero">
+        <div className="sotf-hero-media" aria-hidden="true">
+          <video
+            ref={heroVideo}
+            src="/sound-of-the-future-homepage.mp4"
+            poster={newPhotos.workshop}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
           />
-          <figcaption>
-            Our team, out in the community.
-            <span>Shell Energy Stadium · Houston</span>
-          </figcaption>
-        </figure>
+        </div>
+        <div className="wrap sotf-hero-layout">
+          <div className="sotf-intro">
+            <div className="sotf-hero-badges">
+              <span>501(c)(3) nonprofit</span><span>Youth-led</span><span>Community-driven</span>
+            </div>
+            <RollingHeadline />
+            <p>
+              We help people protect their hearing and build communities that
+              include Deaf and hard-of-hearing people.
+            </p>
+            <div className="actions">
+              <Link className="primary-button" to="/donate">Donate</Link>
+              <Link className="secondary-button" to="/get-involved">Get involved</Link>
+            </div>
+            <p className="sotf-hero-note">Together, we can make hearing health education accessible to every community.</p>
+          </div>
+        </div>
+        <button className="sotf-video-control" type="button" onClick={toggleVideo} aria-label={playing ? "Pause background video" : "Play background video"}>
+          <span aria-hidden="true">{playing ? "Ⅱ" : "▶"}</span> {playing ? "Pause" : "Play"}
+        </button>
       </section>
-      <section className="impact-band" aria-label="Our impact at a glance">
-        <div className="wrap">
-          <div className="impact-stat-grid">
-            {impactStats.map(([n, label]) => (
-              <div className="impact-number" key={label}>
-                <strong>{n}</strong>
-                <p>{label}</p>
+
+      <section className="sotf-press" aria-label="Media coverage">
+        <div className="wrap sotf-press-layout">
+          <span>Featured in</span>
+          <Link to="/impact#media">KPRC 2 Houston <Arrow /></Link>
+          <Link to="/impact#media">KPFT Houston Community Radio <Arrow /></Link>
+        </div>
+      </section>
+
+      <section className={`sotf-impact-strip${tickerPaused ? " is-paused" : ""}`} aria-label="Areas of impact">
+        <div className="sotf-ticker-window">
+          <div className="sotf-ticker-track">
+            {[0, 1].map((copy) => (
+              <div className="sotf-ticker-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+                {impactTicker.map((item) => <span key={item}>{item}</span>)}
               </div>
             ))}
           </div>
-          <p className="data-note">
-            Organization-reported impact · Updated October 2026
+        </div>
+        <button type="button" className="sotf-ticker-toggle" onClick={() => setTickerPaused(!tickerPaused)} aria-label={tickerPaused ? "Resume scrolling impact highlights" : "Pause scrolling impact highlights"}>{tickerPaused ? "▶" : "Ⅱ"}</button>
+      </section>
+
+      <section className="wrap section-space sotf-mission">
+        <div className="sotf-mission-copy">
+          <p className="section-label">Our mission</p>
+          <h2>Hearing health starts <em>with a conversation.</em></h2>
+          <p>
+            Sound of the Future grew out of Catherine’s experience with hearing
+            loss and a conversation with Sanni. Now our volunteers bring
+            hearing-health education and resources to schools, community events,
+            and families.
           </p>
+          <Link className="inline-link" to="/about">Meet our founders <Arrow /></Link>
+        </div>
+        <figure className="sotf-mission-photo">
+          <img src={newPhotos.team} alt="Sound of the Future volunteers beside a hearing-health education table" width="1400" height="1050" loading="lazy" />
+          <figcaption><span className="sotf-photo-dot" /> Youth-led. Community-driven.</figcaption>
+        </figure>
+        <div className="sotf-stats" aria-label="Our impact at a glance">
+          <p className="sotf-stats-kicker">THE IMPACT WE MAKE TOGETHER</p>
+          <dl>
+            {impactStats.map(([value, label, description]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd><AnimatedNumber value={value} /></dd>
+                <dd className="sotf-stat-description">{description}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="sotf-stats-note">
+            <span>Organization-reported totals</span>
+            <Link to="/impact" className="inline-link">See our impact <Arrow /></Link>
+          </div>
         </div>
       </section>
-      <section className="section-space wrap">
+
+      <section className="sotf-feature">
+        <div className="wrap section-space sotf-feature-layout">
+          <div className="sotf-feature-collage">
+            <img className="sotf-collage-main" src={newPhotos.display} alt="Hearing health outreach display with ear models and educational materials" width="1600" height="1200" loading="lazy" />
+            <img className="sotf-collage-detail" src={newPhotos.resources} alt="Close-up of Sound of the Future hearing-health resources and outreach supplies" width="1050" height="1400" loading="lazy" />
+          </div>
+          <div>
+            <p className="section-label">Featured initiative</p>
+            <h2>Small packages. <em>Lasting impact.</em></h2>
+            <p>
+              Our volunteers share earplugs and hearing-health guides so families
+              leave outreach events with practical resources they can use.
+            </p>
+            <div className="actions">
+              <Link className="primary-button" to="/programs">Explore our programs <Arrow /></Link>
+              <Link className="inline-link" to="/donate">Support our work <Arrow /></Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap section-space sotf-stories">
         <div className="section-heading">
-          <div>
-            <p className="section-label">Our work in the community</p>
-            <h2>
-              Small conversations.
-              <br />
-              Lasting connections.
-            </h2>
-          </div>
-          <Link className="inline-link" to="/impact">
-            All accomplishments <span aria-hidden="true">→</span>
-          </Link>
+          <div><p className="section-label">Latest initiatives</p><h2>Our work in action.</h2></div>
+          <Link className="inline-link" to="/impact">More stories <Arrow /></Link>
         </div>
-        <div className="story-grid">
-          <article className="story">
-            <Link to="/impact#community" className="story-image">
-              <img
-                src={photos.outreach}
-                alt="Sound of the Future's outreach booth at Shell Energy Stadium, with a visiting mascot"
-                width="1200"
-                height="900"
-                loading="lazy"
-              />
-            </Link>
-            <p className="story-category">Education · Houston</p>
-            <h3>
-              <Link to="/impact#community">
-                Taking hearing health to STEM GO PRO FEST
-              </Link>
-            </h3>
-            <p>
-              625+ students and adults. Hands-on conversations. A day of
-              learning at Shell Energy Stadium.
-            </p>
-          </article>
-          <article className="story">
-            <Link to="/impact#media" className="story-image tv-photo">
-              <img
-                src={photos.interview}
-                alt="Sound of the Future's founders speaking with a KPRC 2 News interviewer about hearing health and advocacy"
-                width="900"
-                height="880"
-                loading="lazy"
-              />
-            </Link>
-            <p className="story-category">Media · KPRC 2</p>
-            <h3>
-              <Link to="/impact#media">
-                Bringing our mission to a wider audience
-              </Link>
-            </h3>
-            <p>
-              Sharing the story behind Sound of the Future and why
-              hearing-health awareness matters.
-            </p>
-          </article>
+        <div className="sotf-story-grid">
+          {stories.map(({ category, title, image, width, height, alt, text, to, action }) => (
+            <article key={title}>
+              <div className="sotf-story-image"><img src={image} alt={alt} width={width} height={height} loading="lazy" /><span>{category}</span></div>
+              <div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <Link className="inline-link" to={to}>{action} <Arrow /></Link>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
-      <section className="mission-section">
-        <div className="wrap mission-layout">
+
+      <section className="sotf-photo-callout">
+        <div className="wrap sotf-photo-callout-layout">
+          <img src={newPhotos.cards} alt="Colorful handwritten cards arranged on a table by volunteers" width="1050" height="1400" loading="lazy" />
           <div>
-            <p className="section-label">Why we’re here</p>
-            <h2>
-              Hearing health is personal.
-              <br />
-              So is our mission.
-            </h2>
-          </div>
-          <div>
-            <p>
-              Sound of the Future began with Catherine’s experience with hearing
-              loss and a conversation with Sanni. Together, they saw how much
-              more young people could learn about protecting their hearing and
-              supporting one another.
-            </p>
-            <p>
-              Today, we bring that conversation to schools, community events,
-              and the places people already connect.
-            </p>
-            <Link to="/about" className="inline-link">
-              Meet Catherine and Sanni <span aria-hidden="true">→</span>
-            </Link>
+            <p className="section-label">Every voice matters</p>
+            <h2>Made with care. Shared with purpose.</h2>
+            <p>From handwritten messages to hearing-health education, our volunteers turn small acts of kindness into opportunities to connect.</p>
+            <Link className="primary-button" to="/get-involved">Be part of the movement</Link>
           </div>
         </div>
       </section>
-      <section className="section-space wrap explore-section">
-        <div className="section-heading">
-          <div>
-            <p className="section-label">Find your way</p>
-            <h2>There’s a place for you here.</h2>
-          </div>
-        </div>
-        <div className="explore-links">
-          <Link to="/programs">
-            <h3>Explore our programs</h3>
-            <p>
-              Hearing-health education, community outreach, and youth advocacy.
-            </p>
-            <span aria-hidden="true">↗</span>
-          </Link>
-          <Link to="/get-involved">
-            <h3>Get involved</h3>
-            <p>Volunteer, start a branch, or bring our work to your school.</p>
-            <span aria-hidden="true">↗</span>
-          </Link>
-          <Link to="/donate">
-            <h3>Support our work</h3>
-            <p>
-              Help education and hearing-health resources reach more people.
-            </p>
-            <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
-      </section>
+
       <section className="podcast-section">
         <div className="wrap podcast-layout">
           <div>
-            <p className="section-label">The Sound of the Future Podcast</p>
-            <h2>Keep the conversation going.</h2>
-            <p>
-              Hearing health, personal stories, and advocacy. Join 100+ weekly
-              listeners.
-            </p>
+            <h2>The Sound of the Future Podcast</h2>
+            <p>Conversations about hearing health, personal stories, and youth advocacy.</p>
           </div>
           <div className="podcast-links">
-            <a href={links.spotify}>
-              Listen on Spotify <span aria-hidden="true">↗</span>
-            </a>
-            <a href={links.iheart}>
-              Listen on iHeartRadio <span aria-hidden="true">↗</span>
-            </a>
-            <a href={links.youtube}>
-              Watch on YouTube <span aria-hidden="true">↗</span>
-            </a>
+            <a href={links.spotify}>Listen on Spotify <Arrow /></a>
+            <a href={links.iheart}>Listen on iHeartRadio <Arrow /></a>
+            <a href={links.youtube}>Watch on YouTube <Arrow /></a>
           </div>
         </div>
       </section>
-      <section className="section-space wrap home-close">
-        <h2>Let’s make a difference, together.</h2>
-        <p>
-          Have a question, an idea, or a story to share? We’d love to hear from
-          you.
-        </p>
-        <Link className="primary-button" to="/contact">
-          Talk to our team <span aria-hidden="true">↗</span>
-        </Link>
+
+      <section className="wrap section-space home-close">
+        <h2>Bring hearing-health education to your community.</h2>
+        <p>Volunteer, start a branch, or invite us to work with your school or organization.</p>
+        <div className="actions">
+          <Link className="primary-button" to="/get-involved">Find ways to help <Arrow /></Link>
+          <Link className="secondary-button" to="/contact">Contact our team</Link>
+        </div>
       </section>
     </main>
   );

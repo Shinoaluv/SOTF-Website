@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { photos, impactStats } from "../data";
 function Programs() {
   return (
-    <main id="main-content" className="page">
+    <main id="main-content" className="page programs-page">
       <section className="page-hero">
         <p className="section-label">OUR PROGRAMS</p>
 

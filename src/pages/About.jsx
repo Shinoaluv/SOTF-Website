@@ -3,7 +3,7 @@ import sanniPhoto from "../assets/images/Sanni.webp";
 
 function About() {
   return (
-    <main id="main-content" className="page">
+    <main id="main-content" className="page about-page">
       {/* ABOUT HERO */}
       <section className="page-hero">
         <p className="section-label">ABOUT US</p>

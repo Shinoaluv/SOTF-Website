@@ -1,6 +1,6 @@
 function Contact() {
   return (
-    <main id="main-content" className="page">
+    <main id="main-content" className="page contact-page">
       <section className="page-hero">
         <p className="section-label">CONTACT US</p>
 

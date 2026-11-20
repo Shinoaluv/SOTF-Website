@@ -29,7 +29,7 @@ const opportunities = [
 
 export default function ServiceHours() {
   return (
-    <main id="main-content" className="page">
+    <main id="main-content" className="page service-page">
       <section className="page-hero">
         <p className="section-label">ONLINE VOLUNTEERING</p>
         <h1>Earn Service Hours Online With Us</h1>

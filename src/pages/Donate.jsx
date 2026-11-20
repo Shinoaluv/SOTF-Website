@@ -1,7 +1,7 @@
 import { links } from "../data";
 function Donate() {
   return (
-    <main id="main-content" className="page">
+    <main id="main-content" className="page donation-page">
       <section className="page-hero donate-page">
         <p className="section-label">SUPPORT OUR MISSION</p>
 
