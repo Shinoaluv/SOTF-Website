@@ -6,18 +6,18 @@ const keyClub = "https://www.keyclub.org/wp-content/uploads/2025/10/KCI-SLP-Stac
 const bridgeland = "https://pbs.twimg.com/profile_images/941019066268971008/x4ZldzQq.jpg";
 const partners = [
   { name: "Hearing the Call", image: "https://hearingthecall.org/wp-content/uploads/2023/03/Hearing-the-Call-NATIONAL-LOGO-White-1024x859.png", dark: true },
-  { name: "Hearing Health Institute" },
-  { name: "TechFest Live", image: "https://cdn.abcotvs.com/dip/images/16079662_032525-ktrk-tech-fest-live-img.jpg", photo: true },
+  { name: "Hearing Health Foundation", image: "/partners/hearing-health-foundation.jpeg" },
+  { name: "TechFest Live", image: "/partners/techfest-live-logo.jpeg" },
   { name: "Kendra Scott", image: "https://mmx.prnewswire.com/media/1000688/Kendra_Scott_Logo.jpg?p=facebook" },
-  { name: "Bridgeland HS HOSA", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Logo_Health_Occupations_Students_of_America.svg/960px-Logo_Health_Occupations_Students_of_America.svg.png" },
-  { name: "Bridgeland HS Biomedical Engineering Club", image: bridgeland },
-  { name: "Bridgeland HS AROTC", image: bridgeland },
+  { name: "Bridgeland HS HOSA", image: "/partners/bridgeland-hosa.jpg" },
+  { name: "Bridgeland HS Biomedical Engineering Society", image: "/partners/bridgeland-biomedical-engineering.jpg" },
+  { name: "Bridgeland HS AFJROTC", image: bridgeland },
   { name: "Bridgeland HS Key Club", image: keyClub },
-  { name: "Cy Ranch HS Key Club", image: keyClub },
-  { name: "inSPIRE Rock", image: "https://www.climbingbusinessjournal.com/wp-content/uploads/inspire-630x500.jpg", photo: true },
-  { name: "Dream Big Academy" },
+  { name: "Cypress Ranch HS Key Club", image: "/partners/cypress-ranch-key-club.jpg" },
+  { name: "inSPIRE Rock", image: "/partners/inspire-rock.png" },
+  { name: "Dream Big Academy", image: "/partners/dream-big-academy.png" },
   { name: "Africanbookproject Library" },
-  { name: "Nurture Women Care" },
+  { name: "Nurture Women’s Care", image: "/partners/nurture-womens-care.jpeg" },
 ];
 
 function PartnerCard({ partner }) {
