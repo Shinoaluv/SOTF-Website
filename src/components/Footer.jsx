@@ -19,6 +19,8 @@ export default function Footer() {
             <Link to="/programs">Our work</Link>
             <Link to="/impact">Our impact</Link>
             <Link to="/get-involved">Get involved</Link>
+            <Link to="/get-involved#volunteer">Volunteer with us</Link>
+            <Link to="/get-involved/service-hours">Earn service hours</Link>
             <Link to="/contact">Contact</Link>
             <Link to="/donate">Donate</Link>
           </nav>

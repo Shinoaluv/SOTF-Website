@@ -138,7 +138,7 @@ export default function Home() {
             </p>
             <div className="actions">
               <Link className="primary-button" to="/donate">Donate</Link>
-              <Link className="secondary-button" to="/get-involved">Get involved</Link>
+              <Link className="secondary-button" to="/get-involved#volunteer">Volunteer with us</Link>
             </div>
             <p className="sotf-hero-note">Together, we can make hearing health education accessible to every community.</p>
           </div>
@@ -269,10 +269,13 @@ export default function Home() {
         <div className="wrap sotf-photo-callout-layout">
           <img src={newPhotos.cards} alt="Colorful handwritten cards arranged on a table by volunteers" width="1050" height="1400" loading="lazy" />
           <div>
-            <p className="section-label">Every voice matters</p>
-            <h2>Made with care. Shared with purpose.</h2>
-            <p>From handwritten messages to hearing-health education, our volunteers turn small acts of kindness into opportunities to connect.</p>
-            <Link className="primary-button" to="/get-involved">Be part of the movement</Link>
+            <p className="section-label">Volunteer with us</p>
+            <h2>Make a difference with your time.</h2>
+            <p>From handwritten messages to hearing-health education, our volunteers turn small acts of kindness into opportunities to connect. Join our community or earn service hours online from anywhere.</p>
+            <div className="actions">
+              <Link className="primary-button" to="/get-involved#volunteer">Become a volunteer</Link>
+              <Link className="sotf-volunteer-link" to="/get-involved/service-hours">Earn service hours online</Link>
+            </div>
           </div>
         </div>
       </section>
@@ -295,7 +298,7 @@ export default function Home() {
         <h2>Bring hearing-health education to your community.</h2>
         <p>Volunteer, start a branch, or invite us to work with your school or organization.</p>
         <div className="actions">
-          <Link className="primary-button" to="/get-involved">Find ways to help <Arrow /></Link>
+          <Link className="primary-button" to="/get-involved#volunteer">Volunteer with us</Link>
           <Link className="secondary-button" to="/contact">Contact our team</Link>
         </div>
       </section>

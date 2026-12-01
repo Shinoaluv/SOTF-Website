@@ -16,11 +16,28 @@ function GetInvolved() {
         </p>
         <div className="join-intro">
           <a className="primary-button" href={links.join}>
-            Join Sound of the Future ↗
+            Volunteer with us
           </a>
           <Link className="inline-link" to="/contact">
             Ask us a question →
           </Link>
+        </div>
+      </section>
+
+      <section id="volunteer" className="volunteer-section" aria-labelledby="volunteer-heading">
+        <div className="wrap volunteer-layout">
+          <div>
+            <p className="section-label">Volunteer with us</p>
+            <h2 id="volunteer-heading">Your time can change someone’s future.</h2>
+            <p>Help make hearing-health education accessible. Join our community outreach and advocacy efforts, or contribute from home through research, technology evaluation, and journalism.</p>
+            <a className="primary-button" href={links.join}>Apply to volunteer</a>
+          </div>
+          <div className="volunteer-online">
+            <p className="section-label">Online volunteering</p>
+            <h3>Earn service hours from anywhere.</h3>
+            <p>Choose from three online opportunities. Each earns 3 service hours.</p>
+            <Link className="primary-button" to="/get-involved/service-hours">Explore online opportunities</Link>
+          </div>
         </div>
       </section>
 
@@ -37,7 +54,7 @@ function GetInvolved() {
         />
       </div>
       <section className="card-grid">
-        <div className="info-card">
+        <div id="start-a-branch" className="info-card">
           <h3>Start a Branch</h3>
           <p>
             Bring Sound of the Future to your school or community and lead local
@@ -76,7 +93,7 @@ function GetInvolved() {
             Email us about a school visit →
           </a>
         </div>
-        <div className="info-card">
+        <div id="ambassador" className="info-card">
           <h3>Become an Ambassador</h3>
           <p>
             Help share our mission and bring hearing-health awareness to your
@@ -88,12 +105,6 @@ function GetInvolved() {
         </div>
       </section>
 
-      <section className="service-hours-intro wrap section-space" aria-labelledby="service-hours-heading">
-        <h2 id="service-hours-heading">Earn Service Hours Online With Us</h2>
-        <p>Support hearing-health education and accessibility from anywhere. Explore research, technology evaluation, and journalism opportunities, each worth 3 service hours.</p>
-        <Link className="primary-button" to="/get-involved/service-hours">Explore online volunteer opportunities →</Link>
-      </section>
-
       <section className="center-cta">
         <p className="section-label">READY TO HELP?</p>
 
@@ -101,9 +112,7 @@ function GetInvolved() {
           Join us in building a future where hearing health is never overlooked.
         </h2>
 
-        <Link to="/contact" className="primary-button">
-          Contact Us
-        </Link>
+        <a href={links.join} className="primary-button">Volunteer with us</a>
       </section>
     </main>
   );
