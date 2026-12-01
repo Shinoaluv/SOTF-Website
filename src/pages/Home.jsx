@@ -207,9 +207,9 @@ export default function Home() {
         <div className="wrap sotf-video-layout">
           <div className="sotf-video-copy">
             <p className="section-label">Meet Sound of the Future</p>
-            <h2 id="intro-video-title">Hear our story.</h2>
+            <h2 id="intro-video-title">Hear what we have to say.</h2>
             <p>Discover how a youth-led initiative is bringing hearing-health education, accessibility, and advocacy into everyday conversations.</p>
-            <Link className="primary-button" to="/about">Get to know us</Link>
+            <Link className="primary-button" to="/about">We are Sound of the Future</Link>
           </div>
           <figure className="sotf-portrait-film">
             <video
