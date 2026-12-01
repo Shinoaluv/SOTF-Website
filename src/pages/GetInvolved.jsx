@@ -30,7 +30,7 @@ function GetInvolved() {
             <p className="section-label">Volunteer with us</p>
             <h2 id="volunteer-heading">Your time can change someone’s future.</h2>
             <p>Help make hearing-health education accessible. Join our community outreach and advocacy efforts, or contribute from home through research, technology evaluation, and journalism.</p>
-            <a className="primary-button" href={links.join}>Apply to volunteer</a>
+            <a className="primary-button" href={links.serviceSubmission}>Submit your work here</a>
           </div>
           <div className="volunteer-online">
             <p className="section-label">Online volunteering</p>
