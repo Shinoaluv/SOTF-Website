@@ -55,6 +55,23 @@ function About() {
         </div>
       </section>
 
+      <section className="wrap section-space sotf-video-section" aria-labelledby="intro-video-title">
+        <div className="section-heading">
+          <div>
+            <p className="section-label">Our story in action</p>
+            <h2 id="intro-video-title">Get to know Sound of the Future.</h2>
+          </div>
+        </div>
+        <video
+          className="sotf-video-player"
+          src="/videos/sotf-introduction.mp4"
+          controls
+          playsInline
+          preload="metadata"
+          aria-label="Sound of the Future introduction"
+        />
+      </section>
+
       {/* MEET THE FOUNDERS */}
       <section className="founders-section">
         <div className="founders-heading">
