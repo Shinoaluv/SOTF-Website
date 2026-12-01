@@ -1,3 +1,5 @@
+import SocialLogo from "../components/SocialLogo";
+
 function Contact() {
   return (
     <main id="main-content" className="page contact-page">
@@ -94,7 +96,7 @@ function Contact() {
             rel="noopener noreferrer"
             className="secondary-button"
           >
-            Instagram
+            <SocialLogo platform="instagram" /> Instagram
           </a>
 
           <a
@@ -103,7 +105,7 @@ function Contact() {
             rel="noopener noreferrer"
             className="secondary-button"
           >
-            TikTok
+            <SocialLogo platform="tiktok" /> TikTok
           </a>
 
           <a
@@ -112,7 +114,7 @@ function Contact() {
             rel="noopener noreferrer"
             className="secondary-button"
           >
-            YouTube
+            <SocialLogo platform="youtube" /> YouTube
           </a>
 
           <a
@@ -121,7 +123,7 @@ function Contact() {
             rel="noopener noreferrer"
             className="secondary-button"
           >
-            Spotify
+            <SocialLogo platform="spotify" /> Spotify
           </a>
 
           <a
@@ -130,7 +132,7 @@ function Contact() {
             rel="noopener noreferrer"
             className="secondary-button"
           >
-            iHeartRadio
+            <SocialLogo platform="iheartradio" /> iHeartRadio
           </a>
         </div>
       </section>

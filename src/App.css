@@ -734,6 +734,15 @@ figcaption {
   justify-content: center;
   flex-wrap: wrap;
 }
+.social-buttons .secondary-button {
+  gap: 10px;
+}
+.social-platform-logo {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
 .page-photo-strip {
   width: min(1240px, 88%);
   margin: 60px auto 0;
