@@ -90,7 +90,7 @@ export default function Navbar() {
               </button>
             </div>
             <div id="involvement-navigation" className="nav-dropdown-panel" hidden={!dropdownOpen}>
-              <Link to="/get-involved#volunteer" onClick={closeNavigation}>Volunteer with us</Link>
+              <NavLink to="/get-involved/service-hours" onClick={closeNavigation}>Volunteer with us</NavLink>
             </div>
           </div>
           <NavLink to="/contact" onClick={closeNavigation}>Contact</NavLink>
