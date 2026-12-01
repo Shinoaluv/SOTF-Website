@@ -209,7 +209,7 @@ export default function Home() {
             <p className="section-label">Meet Sound of the Future</p>
             <h2 id="intro-video-title">Hear what we have to say.</h2>
             <p>Discover how a youth-led initiative is bringing hearing-health education, accessibility, and advocacy into everyday conversations.</p>
-            <Link className="primary-button" to="/about">We are Sound of the Future</Link>
+            <Link className="primary-button" to="/about">Explore more about us <Arrow /></Link>
           </div>
           <figure className="sotf-portrait-film">
             <video
@@ -220,7 +220,7 @@ export default function Home() {
               preload="metadata"
               aria-label="Sound of the Future introduction"
             />
-            <figcaption>Sound of the Future · 1:23</figcaption>
+            <figcaption>We are Sound of the Future</figcaption>
           </figure>
         </div>
       </section>
