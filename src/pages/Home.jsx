@@ -203,6 +203,28 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="sotf-video-section" aria-labelledby="intro-video-title">
+        <div className="wrap sotf-video-layout">
+          <div className="sotf-video-copy">
+            <p className="section-label">Meet Sound of the Future</p>
+            <h2 id="intro-video-title">Hear our story.</h2>
+            <p>Discover how a youth-led initiative is bringing hearing-health education, accessibility, and advocacy into everyday conversations.</p>
+            <Link className="primary-button" to="/about">Get to know us</Link>
+          </div>
+          <figure className="sotf-portrait-film">
+            <video
+              className="sotf-video-player"
+              src="/videos/sotf-introduction.mp4"
+              controls
+              playsInline
+              preload="metadata"
+              aria-label="Sound of the Future introduction"
+            />
+            <figcaption>Sound of the Future · 1:23</figcaption>
+          </figure>
+        </div>
+      </section>
+
       <section className="sotf-feature">
         <div className="wrap section-space sotf-feature-layout">
           <div className="sotf-feature-collage">

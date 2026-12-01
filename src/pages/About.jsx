@@ -55,21 +55,25 @@ function About() {
         </div>
       </section>
 
-      <section className="wrap section-space sotf-video-section" aria-labelledby="intro-video-title">
-        <div className="section-heading">
-          <div>
-            <p className="section-label">Our story in action</p>
-            <h2 id="intro-video-title">Get to know Sound of the Future.</h2>
+      <section className="sotf-video-section" aria-labelledby="founders-video-title">
+        <div className="wrap sotf-video-layout">
+          <div className="sotf-video-copy">
+            <p className="section-label">TechFest Live Expo · Kendra Scott Give Back</p>
+            <h2 id="founders-video-title">Our story, in our own words.</h2>
+            <p>Catherine and Sanni share their personal connections to hearing health and their vision for a more accessible world for the Deaf and hard-of-hearing community.</p>
           </div>
+          <figure className="sotf-portrait-film">
+            <video
+              className="sotf-video-player"
+              src="/videos/techfest-founders.mp4"
+              controls
+              playsInline
+              preload="metadata"
+              aria-label="Catherine Lin and Sanni Arimanda speaking at the TechFest Live campaign"
+            />
+            <figcaption>Video courtesy of TechFest Live · 0:41</figcaption>
+          </figure>
         </div>
-        <video
-          className="sotf-video-player"
-          src="/videos/sotf-introduction.mp4"
-          controls
-          playsInline
-          preload="metadata"
-          aria-label="Sound of the Future introduction"
-        />
       </section>
 
       {/* MEET THE FOUNDERS */}

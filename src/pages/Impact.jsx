@@ -70,22 +70,6 @@ export default function Impact() {
             </Link>
           </div>
         </article>
-        <article className="event-feature sotf-video-feature">
-          <video
-            className="sotf-video-player"
-            src="/videos/techfest-founders.mp4"
-            controls
-            playsInline
-            preload="metadata"
-            aria-label="Catherine Lin and Sanni Arimanda speaking at the TechFest Live campaign"
-          />
-          <div>
-            <p className="story-category">TechFest Live · Kendra Scott Give Back</p>
-            <h3>Our founders share their story</h3>
-            <p>Catherine and Sanni discuss their personal connection to hearing health and the importance of accessibility for the Deaf and hard-of-hearing community.</p>
-            <p>Video courtesy of TechFest Live.</p>
-          </div>
-        </article>
         <article className="event-feature reverse">
           <img
             src={photos.market}
