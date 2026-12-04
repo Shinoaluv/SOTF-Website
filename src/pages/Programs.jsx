@@ -64,26 +64,26 @@ function Programs() {
           <div className="program-story-media">
             <figure className="program-story-main-image">
               <img
-                src="/photos/hearing-health-resources.jpg"
-                alt="Hearing-health resources prepared for community outreach"
-                width="1400"
-                height="1050"
+                src="/photos/care-package-assembly.jpg"
+                alt="Sound of the Future volunteers assembling care packages with earplugs and hearing-health materials"
+                width="1600"
+                height="2133"
                 loading="lazy"
               />
-              <figcaption>Practical resources. Clear information.</figcaption>
+              <figcaption>Volunteers assembling hearing-protection care packages.</figcaption>
             </figure>
             <figure className="program-story-card-image">
               <img
-                src="/photos/handwritten-cards.jpg"
-                alt="Colorful handwritten care cards created by Sound of the Future volunteers"
-                width="1050"
-                height="1400"
+                src="/photos/care-package-box.jpg"
+                alt="A box of prepared earplug care packages ready to share with the community"
+                width="1600"
+                height="2133"
                 loading="lazy"
               />
             </figure>
             <p className="program-story-note">
-              Volunteers also create care cards to offer encouragement and
-              connection.
+              Each package pairs practical hearing protection with accessible
+              information and a personal message of encouragement.
             </p>
           </div>
         </div>
