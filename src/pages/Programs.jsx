@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { photos, impactStats } from "../data";
+import "./Programs.css";
+
 function Programs() {
   return (
     <main id="main-content" className="page programs-page">
@@ -27,6 +29,92 @@ function Programs() {
           loading="lazy"
         />
       </div>
+
+      <section
+        id="care-package-program"
+        className="program-story"
+        aria-labelledby="care-package-heading"
+      >
+        <div className="program-story-inner">
+          <div className="program-story-copy">
+            <p className="section-label">CARE PACKAGES, IN PRACTICE</p>
+            <h2 id="care-package-heading">
+              Hearing protection people can take with them.
+            </h2>
+            <p className="program-story-intro">
+              A care package makes hearing-health education tangible. We pair
+              practical hearing-protection materials with accessible guides to
+              safer listening, then share them through community outreach and
+              international volunteer events.
+            </p>
+            <div className="program-story-stat">
+              <strong>{impactStats[1][0]}</strong>
+              <span>care packages distributed</span>
+            </div>
+            <div className="program-story-actions">
+              <Link className="primary-button" to="/contact">
+                Bring this program to your community
+              </Link>
+              <Link className="inline-link" to="/get-involved#volunteer">
+                Volunteer with us
+              </Link>
+            </div>
+          </div>
+
+          <div className="program-story-media">
+            <figure className="program-story-main-image">
+              <img
+                src="/photos/hearing-health-resources.jpg"
+                alt="Hearing-health resources prepared for community outreach"
+                width="1400"
+                height="1050"
+                loading="lazy"
+              />
+              <figcaption>Practical resources. Clear information.</figcaption>
+            </figure>
+            <figure className="program-story-card-image">
+              <img
+                src="/photos/handwritten-cards.jpg"
+                alt="Colorful handwritten care cards created by Sound of the Future volunteers"
+                width="1050"
+                height="1400"
+                loading="lazy"
+              />
+            </figure>
+            <p className="program-story-note">
+              Volunteers also create care cards to offer encouragement and
+              connection.
+            </p>
+          </div>
+        </div>
+
+        <div className="program-story-steps" aria-label="How the program works">
+          <article>
+            <span>01</span>
+            <h3>Prepare useful resources</h3>
+            <p>
+              Pair hearing-protection materials with guides to safer listening.
+            </p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Share them in community</h3>
+            <p>
+              Bring care packages to local outreach and international
+              volunteering events.
+            </p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Keep the conversation going</h3>
+            <p>
+              Connect practical resources with education, advocacy, and
+              community partnerships.
+            </p>
+          </article>
+        </div>
+      </section>
+
       <section className="card-grid">
         <div className="info-card">
           <span>01</span>
@@ -58,11 +146,13 @@ function Programs() {
           <h3>Care Packages</h3>
 
           <p>
-            We have distributed <strong>{impactStats[1][0]} care packages</strong>.
-            Our hearing-health care packages provide practical resources such as
-            hearing-protection materials and educational guides about safe
-            listening habits.
+            We have distributed <strong>{impactStats[1][0]} care packages</strong>,
+            pairing hearing-protection materials with accessible safe-listening
+            guides.
           </p>
+          <Link to="#care-package-program" className="inline-link">
+            See how the program works
+          </Link>
         </div>
 
         <div className="info-card">
